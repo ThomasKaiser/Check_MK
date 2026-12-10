@@ -40,7 +40,7 @@ checkState="$(awk -F": " '/checkState/ {print $2}' <<<"${LivePatchStatus}")"
 patchState="$(awk -F": " '/patchState/ {print $2}' <<<"${LivePatchStatus}")"
 kernelVersion="$(awk -F": " '/kernel/ {print $2}' <<<"${LivePatchStatus}")"
 patchVersion="$(awk -F": " '/ version:/ {print $2}' <<<"${LivePatchStatus}" | tr -d '[="=]')"
-tier="$(awk -F"(" '/^tier:/ {print $2}' <<<"${LivePatchStatus}" | tr -d ')')"
+grep -q '(' <<<"${LivePatchStatus}" && tier="$(awk -F"(" '/^tier:/ {print $2}' <<<"${LivePatchStatus}" | tr -d ')')" || tier="$(awk -F": " '/^tier:/ {print $2}' <<<"${LivePatchStatus}")"
 isRunning="$(awk -F": " '/ running/ {print $2}' <<<"${LivePatchStatus}")"
 
 Result="OK"
